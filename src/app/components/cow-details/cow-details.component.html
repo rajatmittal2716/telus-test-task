@@ -1,0 +1,64 @@
+<div class="cow-detail-container">
+  <div class="header-bar">
+    <button mat-stroked-button color="primary" (click)="goBack()">
+      ← Back
+    </button>
+  </div>
+
+  <mat-card class="cow-detail-card">
+    <mat-card-header>
+      <mat-card-title>
+        🐄 Cow <span class="highlight">{{ cow?.earTag }}</span>
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="label">Sex:</span>
+          <span class="value">{{ cow?.sex }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Pen:</span>
+          <span class="value">{{ cow?.pen }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status:</span>
+          <span class="status-pill" [ngClass]="{
+              'active-status': cow?.status === 'Active',
+              'treatment-status': cow?.status === 'In Treatment',
+              'inactive-status': cow?.status === 'Deceased'
+            }">
+            {{ cow?.status }}
+          </span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Weight:</span>
+          <span class="value">{{ cow?.weight || 'N/A' }}</span>
+        </div>
+      </div>
+
+      <div class="events-section">
+        <h3>Events</h3>
+        <ng-container *ngIf="cow?.events?.length; else noEvents">
+          <mat-list>
+            <mat-list-item *ngFor="let event of cow?.events">
+              <div class="detail-item">
+                <span class="label">Date:</span>
+                <span class="value">{{ event?.date |date: 'dd-MMM-yyyy' }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">description:</span>
+                <span class="value">{{ event?.description || 'N/A' }}</span>
+              </div>
+                
+            </mat-list-item>
+          </mat-list>
+        </ng-container>
+        <ng-template #noEvents>
+          <p class="no-data">No events recorded for this cow.</p>
+        </ng-template>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

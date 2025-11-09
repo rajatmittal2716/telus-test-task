@@ -1,0 +1,95 @@
+<!--
+
+<div class="add-cow-container">
+  <mat-card class="add-cow-card">
+    <mat-card-header>
+      <mat-card-title>Add New Cow</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="cow-form">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Ear Tag</mat-label>
+          <input matInput formControlName="earTag" readonly />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Sex</mat-label>
+          <mat-select formControlName="sex" required>
+            <mat-option *ngFor="let sex of sexList" [value]="sex">{{sex}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Pen</mat-label>
+          <mat-select formControlName="pen" required>
+            <mat-option *ngFor="let pen of penList" [value]="pen">{{ pen }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" required>
+            <mat-option *ngFor="let status of statusList" [value]="status">{{status}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Weight</mat-label>
+          <input matInput type="number" formControlName="weight" />
+        </mat-form-field>
+
+        <div class="button-row">
+          <button mat-raised-button color="primary" type="submit">Save</button>
+          <button mat-raised-button color="warn" type="button" (click)="cancel()">✖ Cancel</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div> -->
+
+<!-- <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <formly-form [form]="form" [fields]="fields" [model]="model"></formly-form>
+      <button type="submit" class="btn btn-primary mt-3">Submit</button>
+    </form> -->
+
+<!-- <div class="container">
+  <mat-card class="form-card">
+    <mat-card-title>Cow Details</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <formly-form [fields]="fields" [model]="model" [form]="form"></formly-form>
+        <div class="submit-btn">
+          <button mat-raised-button color="primary" type="submit">Submit</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div> -->
+
+<div class="form-container">
+  <mat-card class="cow-form-card">
+    <mat-card-header>
+      <mat-card-title>Cow Management Form</mat-card-title>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+    <br>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <formly-form [fields]="fields" [model]="model" [form]="form"></formly-form>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit">
+            Submit
+          </button>
+          <button mat-stroked-button color="accent" type="button" (click)="cancel()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

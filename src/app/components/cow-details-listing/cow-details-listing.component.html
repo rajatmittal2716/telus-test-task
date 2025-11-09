@@ -1,0 +1,91 @@
+<div class="cow-list-container">
+  <div class="cow-list-header">
+    <h2> Cow List</h2>
+    <div class="filter-bar">
+      <div class="filter-inputs">
+        <input pInputText placeholder="Search by Ear Tag" [formControl]="tagFilter" class="search-input" />
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Status</mat-label>
+          <mat-select [formControl]="statusFilter">
+            <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+              {{ status.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Pen</mat-label>
+          <mat-select [formControl]="filterPen">
+            <mat-option *ngFor="let pen of penList" [value]="pen.value">{{ pen.label }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="action-buttons">
+        <button pButton label="Add New Cow" icon="pi pi-plus" class="p-button-success" routerLink="/add"></button>
+        <button pButton label="Reset Filters" icon="pi pi-refresh" class="p-button-secondary"
+          (click)="resetFilters()"></button>
+      </div>
+    </div>
+  </div>
+
+  <p-table
+  [value]="filteredCows"
+  class="p-datatable-striped p-datatable-hoverable"
+  responsiveLayout="scroll"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Ear Tag</th>
+      <th>Sex</th>
+      <th>Pen</th>
+      <th>Status</th>
+      <th>Last Event</th>
+      <th>Desc</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-cow>
+    <tr (click)="viewDetail(cow)">
+      <td>{{ cow.earTag }}</td>
+      <td>{{ cow.sex }}</td>
+      <td>{{ cow.pen }}</td>
+      <td>
+        <span
+          class="status-pill"
+          [ngClass]="{
+            'active-status': cow.status === 'Active',
+            'treatment-status': cow.status === 'In Treatment',
+            'inactive-status': cow.status === 'Inactive'
+          }"
+        >
+          {{ cow.status }}
+        </span>
+      </td>
+      <td>
+        {{
+          cow.events && cow.events.length > 0
+            ? (cow.events[0].date | date: 'dd-MMM-yyyy')
+            : 'N/A'
+        }}
+      </td>
+      <td>
+        {{
+          cow.events && cow.events.length > 0
+            ? cow.events[0].description
+            : 'N/A'
+        }}
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- 👇 Add this for empty table -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6" class="no-records">No records found</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+</div>

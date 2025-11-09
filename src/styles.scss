@@ -1,0 +1,101 @@
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.min.css";
+@import "primeicons/primeicons.css";
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+
+
+// body {
+//   background: #f5f6fa;
+//   font-family: "Poppins", sans-serif;
+// }
+
+// .form-container {
+//   display: flex;
+//   justify-content: center;
+//   padding: 40px 16px;
+// }
+
+// .cow-form-card {
+//   width: 600px;
+//   padding: 24px;
+//   border-radius: 20px;
+//   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+//   background-color: #fff;
+// }
+
+// mat-card-header {
+//   text-align: center;
+//   margin-bottom: 12px;
+// }
+
+// mat-card-title {
+//   font-size: 22px;
+//   font-weight: 600;
+//   color: #3f51b5;
+// }
+
+// mat-card-subtitle {
+//   font-size: 14px;
+//   color: #666;
+// }
+
+// mat-form-field {
+//   width: 100%;
+//   margin-bottom: 16px;
+// }
+
+// .actions {
+//   display: flex;
+//   justify-content: flex-end;
+//   gap: 12px;
+//   margin-top: 20px;
+// }
+
+// button {
+//   min-width: 120px;
+//   font-weight: 500;
+// }
+
+// mat-divider {
+//   margin: 8px 0 20px 0;
+// }
+
+
+/* === FORM CONTAINER === */
+.cow-form-card {
+  width: 600px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+}
+
+/* === LABEL + INPUT STYLING === */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* === GRID LAYOUT FOR CLEAN ALIGNMENT === */
+.form-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* === SECTION TITLES === */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #3f51b5;
+  margin: 20px 0 10px 0;
+}
+
+/* === BUTTONS === */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}

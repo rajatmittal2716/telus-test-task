@@ -1,0 +1,156 @@
+.cow-list-container {
+    padding: 2rem;
+    background: #f9fafc;
+    min-height: 100vh;
+}
+
+.cow-list-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    h2 {
+        font-weight: 600;
+        color: #1a1a1a;
+        margin: 0;
+    }
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    flex: 1;
+}
+
+.search-input {
+    padding: 13px;
+    border-radius: 3px;
+    border: 1px solid #9e9e9e;
+    width: 220px;
+    height: 55px;
+}
+
+.filter-field {
+    width: 180px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.75rem;
+
+    ::ng-deep .p-button {
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    ::ng-deep .p-button-success {
+        background-color: #4caf50;
+        border: none;
+
+        &:hover {
+            background-color: #43a047;
+        }
+    }
+
+    ::ng-deep .p-button-secondary {
+        background-color: #607d8b;
+        border: none;
+
+        &:hover {
+            background-color: #546e7a;
+        }
+    }
+}
+
+p-table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+::ng-deep .p-datatable th {
+    background-color: #f1f3f6;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+::ng-deep .p-datatable td {
+    color: #444;
+    font-size: 0.95rem;
+}
+
+::ng-deep .p-datatable tr:hover {
+    background-color: #eef6ff !important;
+    cursor: pointer;
+}
+
+.status-pill {
+    padding: 0.3rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+.active-status {
+    background-color: #e6f4ea;
+    color: #388e3c;
+}
+
+.treatment-status {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.inactive-status {
+    background-color: #fdecea;
+    color: #b71c1c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-inputs {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .search-input,
+    .filter-field {
+        width: 100%;
+    }
+
+    .action-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+.no-records {
+  text-align: center !important;
+  font-weight: 500;
+  color: #6c757d;
+  padding: 2rem 0;
+  background-color: #fafafa;
+}
